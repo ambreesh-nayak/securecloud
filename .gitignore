@@ -1,0 +1,15 @@
+target/
+.idea/
+.vscode/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/*.tfplan
+terraform/backend.hcl
+terraform/dev.tfvars
+.terraform.lock.hcl

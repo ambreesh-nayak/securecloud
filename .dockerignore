@@ -1,0 +1,10 @@
+.git
+app/target
+*.log
+**/.terraform
+**/*.tfstate*
+**/*.tfplan
+**/backend.hcl
+**/*.tfvars
+**/.env
+**/.env.*

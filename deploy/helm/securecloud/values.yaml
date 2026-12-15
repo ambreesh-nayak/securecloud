@@ -1,0 +1,45 @@
+replicaCount: 2
+
+image:
+  repository: securecloud
+  tag: "local"
+  digest: ""
+
+imagePullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+containerPort: 8080
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 768Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 70
+
+ingress:
+  enabled: false
+  className: alb
+  scheme: internet-facing
+  healthcheckPath: /actuator/health
+
+serviceMonitor:
+  enabled: false
+  interval: 30s
+
+podAnnotations: {}
+
+nodeSelector: {}
+tolerations: []
+affinity: {}

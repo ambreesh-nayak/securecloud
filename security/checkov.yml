@@ -1,0 +1,5 @@
+# Example Checkov configuration. Keep policy exceptions narrow, justified and time-bound.
+soft-fail: false
+framework:
+  - terraform
+  - kubernetes

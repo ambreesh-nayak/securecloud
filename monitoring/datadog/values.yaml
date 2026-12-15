@@ -1,0 +1,10 @@
+datadog:
+  clusterName: securecloud-lab
+  site: datadoghq.com
+  apiKeyExistingSecret: datadog-secret
+  logs:
+    enabled: true
+    containerCollectAll: false
+  apm:
+    portEnabled: false
+    socketEnabled: false

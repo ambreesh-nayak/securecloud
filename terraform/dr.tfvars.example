@@ -1,0 +1,6 @@
+# Example only. Review regional quota, CIDRs and IAM before any apply.
+aws_region         = "ap-south-2"
+environment        = "dr"
+vpc_cidr           = "10.41.0.0/16"
+admin_cidr         = "REPLACE_WITH_YOUR_PUBLIC_IP/32"
+single_nat_gateway = true

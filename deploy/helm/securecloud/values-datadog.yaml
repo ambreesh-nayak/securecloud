@@ -1,0 +1,14 @@
+podAnnotations:
+  ad.datadoghq.com/securecloud.checks: |
+    {
+      "openmetrics": {
+        "init_config": {},
+        "instances": [{
+          "openmetrics_endpoint": "http://%%host%%:8080/actuator/prometheus",
+          "namespace": "securecloud",
+          "metrics": ["jvm_memory_used_bytes", "process_cpu_usage", "http_server_requests_seconds.*"],
+          "max_returned_metrics": 100
+        }]
+      }
+    }
+  ad.datadoghq.com/securecloud.logs: '[{"source":"java","service":"securecloud"}]'

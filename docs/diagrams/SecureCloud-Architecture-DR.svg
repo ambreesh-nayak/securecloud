@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1336" viewBox="0 0 1600 1336" role="img" aria-labelledby="title desc"><title id="title">SecureCloud Java DevOps architecture</title><desc id="desc">CI builds and scans the Java service. Optional publication to ECR and deployment to private EKS workers. Internal Application Load Balancer forwards to pods. Metrics Server drives pod autoscaling and Datadog separately receives application metrics and logs.</desc><defs><marker id="blue" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 9 4 0 8Z" fill="#245CC9"/></marker><marker id="green" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 9 4 0 8Z" fill="#0D7457"/></marker><marker id="vio" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 9 4 0 8Z" fill="#6545AB"/></marker><marker id="amber" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 9 4 0 8Z" fill="#9B5517"/></marker></defs><g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1600" height="1336" rx="0" fill="#F4F7FB" stroke="none" stroke-width="2" />
+<rect x="0" y="0" width="1600" height="143" rx="0" fill="#12243B" stroke="none" stroke-width="2" />
+<text x="48" y="37" fill="#A8CAFF" font-size="17" font-weight="700">PORTFOLIO LAB   /   SYSTEM DESIGN</text>
+<text x="48" y="89" fill="#FFFFFF" font-size="46" font-weight="800">SecureCloud</text>
+<text x="50" y="119" fill="#DAE7FA" font-size="23" font-weight="500">Java DevSecOps on AWS EKS</text>
+<rect x="1222" y="46" width="325" height="46" rx="23" fill="#253D57" stroke="#698EB7" stroke-width="2" />
+<text x="1243" y="76" fill="#E0EDFF" font-size="16" font-weight="750">REFERENCE DESIGN  •  NOT LIVE</text>
+<rect x="42" y="163" width="1516" height="232" rx="18" fill="#FFFFFF" stroke="#CBD6E3" stroke-width="2" />
+<text x="66" y="196" fill="#245CC9" font-size="17" font-weight="700">01   CI / BUILD &amp; SECURITY</text>
+<rect x="66" y="221" width="225" height="96" rx="12" fill="#EFF5FF" stroke="#245CC9" stroke-width="2" />
+<text x="83" y="252" fill="#10223A" font-size="21" font-weight="750">GitHub repo</text>
+<text x="83" y="278" fill="#465B73" font-size="17" font-weight="500">Spring Boot app</text>
+<text x="83" y="300" fill="#465B73" font-size="17" font-weight="500">Terraform + Helm</text>
+<rect x="322" y="221" width="240" height="96" rx="12" fill="#EFF5FF" stroke="#245CC9" stroke-width="2" />
+<text x="339" y="252" fill="#10223A" font-size="21" font-weight="750">GitHub Actions</text>
+<text x="339" y="278" fill="#465B73" font-size="17" font-weight="500">Maven test + package</text>
+<text x="339" y="300" fill="#465B73" font-size="17" font-weight="500">on push / pull request</text>
+<rect x="594" y="221" width="209" height="96" rx="12" fill="#EFF5FF" stroke="#245CC9" stroke-width="2" />
+<text x="611" y="252" fill="#10223A" font-size="21" font-weight="750">Docker build</text>
+<text x="611" y="278" fill="#465B73" font-size="17" font-weight="500">Non-root image</text>
+<text x="611" y="300" fill="#465B73" font-size="17" font-weight="500">Smoke test after scan</text>
+<rect x="835" y="221" width="248" height="96" rx="12" fill="#EAF8F2" stroke="#0D7457" stroke-width="2" />
+<text x="852" y="252" fill="#10223A" font-size="21" font-weight="750">Trivy image gate</text>
+<text x="852" y="278" fill="#465B73" font-size="17" font-weight="500">Blocks fixable HIGH /</text>
+<text x="852" y="300" fill="#465B73" font-size="17" font-weight="500">CRITICAL findings</text>
+<rect x="1191" y="221" width="335" height="96" rx="12" fill="#FFF5E9" stroke="#9B5517" stroke-width="2" />
+<text x="1208" y="252" fill="#10223A" font-size="21" font-weight="750">Amazon ECR</text>
+<text x="1208" y="278" fill="#465B73" font-size="17" font-weight="500">Approved image by digest</text>
+<text x="1208" y="300" fill="#465B73" font-size="17" font-weight="500">Manual AWS publish • OIDC</text>
+<path d="M291 268H320" fill="none" stroke="#245CC9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#blue)"/>
+<path d="M562 268H592" fill="none" stroke="#245CC9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#blue)"/>
+<path d="M803 268H833" fill="none" stroke="#245CC9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#blue)"/>
+<path d="M1083 268H1189" fill="none" stroke="#9B5517" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 8" marker-end="url(#amber)"/>
+<text x="1090" y="255" fill="#9B5517" font-size="14" font-weight="700">optional</text>
+<text x="70" y="366" fill="#465B73" font-size="18" font-weight="550">Portfolio checks: Gitleaks (secrets) and Checkov (IaC). CodeQL is an optional template.</text>
+<rect x="42" y="417" width="1201" height="581" rx="18" fill="#FFFFFF" stroke="#CBD6E3" stroke-width="2" />
+<text x="66" y="452" fill="#245CC9" font-size="17" font-weight="700">02   AWS / KUBERNETES RUNTIME</text>
+<rect x="63" y="474" width="1158" height="504" rx="15" fill="#F9FBFF" stroke="#A7BEDF" stroke-width="2" stroke-dasharray="11 7"/>
+<text x="80" y="503" fill="#10223A" font-size="19" font-weight="700">AWS VPC  •  ap-south-1  •  two availability zones</text>
+<rect x="1262" y="417" width="296" height="581" rx="18" fill="#FFFFFF" stroke="#CBD6E3" stroke-width="2" />
+<text x="1280" y="451" fill="#6545AB" font-size="16" font-weight="700">03   OBSERVABILITY</text>
+<rect x="82" y="541" width="258" height="89" rx="12" fill="#EFF5FF" stroke="#245CC9" stroke-width="2" />
+<text x="99" y="572" fill="#10223A" font-size="21" font-weight="750">VPC clients</text>
+<text x="99" y="598" fill="#465B73" font-size="17" font-weight="500">Private network access</text>
+<rect x="82" y="671" width="258" height="105" rx="12" fill="#EFF5FF" stroke="#245CC9" stroke-width="2" />
+<text x="99" y="702" fill="#10223A" font-size="21" font-weight="750">Internal AWS ALB</text>
+<text x="99" y="728" fill="#465B73" font-size="17" font-weight="500">Ingress managed by the</text>
+<text x="99" y="750" fill="#465B73" font-size="17" font-weight="500">Load Balancer Controller</text>
+<rect x="82" y="829" width="258" height="107" rx="12" fill="#FFF5E9" stroke="#9B5517" stroke-width="2" />
+<text x="99" y="860" fill="#10223A" font-size="21" font-weight="750">Terraform</text>
+<text x="99" y="886" fill="#465B73" font-size="17" font-weight="500">VPC · EKS · ECR</text>
+<text x="99" y="908" fill="#465B73" font-size="17" font-weight="500">Plan before applying</text>
+<rect x="409" y="530" width="785" height="411" rx="15" fill="#F1F6FF" stroke="#93AFD9" stroke-width="2" />
+<text x="436" y="565" fill="#10223A" font-size="25" font-weight="800">Amazon EKS</text>
+<text x="436" y="589" fill="#465B73" font-size="18" font-weight="500">Managed nodes in private subnets</text>
+<rect x="436" y="665" width="325" height="114" rx="12" fill="#EAF8F2" stroke="#0D7457" stroke-width="2" />
+<text x="453" y="696" fill="#10223A" font-size="21" font-weight="750">Spring Boot pods</text>
+<text x="453" y="722" fill="#465B73" font-size="17" font-weight="500">ALB targets pod IPs :8080</text>
+<text x="453" y="744" fill="#465B73" font-size="17" font-weight="500">Readiness and liveness probes</text>
+<rect x="830" y="665" width="335" height="114" rx="12" fill="#FFF5E9" stroke="#9B5517" stroke-width="2" />
+<text x="847" y="696" fill="#10223A" font-size="21" font-weight="750">Container image</text>
+<text x="847" y="722" fill="#465B73" font-size="17" font-weight="500">Pulled by digest from ECR</text>
+<text x="847" y="744" fill="#465B73" font-size="17" font-weight="500">Helm defines the workload</text>
+<rect x="436" y="821" width="324" height="92" rx="12" fill="#EFF5FF" stroke="#245CC9" stroke-width="2" />
+<text x="453" y="852" fill="#10223A" font-size="21" font-weight="750">Metrics Server</text>
+<text x="453" y="878" fill="#465B73" font-size="17" font-weight="500">Exposes pod CPU usage</text>
+<rect x="830" y="821" width="335" height="92" rx="12" fill="#EFF5FF" stroke="#245CC9" stroke-width="2" />
+<text x="847" y="852" fill="#10223A" font-size="21" font-weight="750">Pod autoscaler (HPA)</text>
+<text x="847" y="878" fill="#465B73" font-size="17" font-weight="500">2–5 pods • target CPU 70%</text>
+<rect x="1280" y="543" width="261" height="111" rx="12" fill="#F5EFFF" stroke="#6545AB" stroke-width="2" />
+<text x="1297" y="574" fill="#10223A" font-size="21" font-weight="750">Datadog Agent</text>
+<text x="1297" y="600" fill="#465B73" font-size="17" font-weight="500">Runs in Kubernetes</text>
+<text x="1297" y="622" fill="#465B73" font-size="17" font-weight="500">OpenMetrics + app logs</text>
+<rect x="1280" y="725" width="261" height="106" rx="12" fill="#F5EFFF" stroke="#6545AB" stroke-width="2" />
+<text x="1297" y="756" fill="#10223A" font-size="21" font-weight="750">Datadog</text>
+<text x="1297" y="782" fill="#465B73" font-size="17" font-weight="500">Metrics and logs</text>
+<text x="1297" y="804" fill="#465B73" font-size="17" font-weight="500">API key kept in Secret</text>
+<path d="M211 630V669" fill="none" stroke="#245CC9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#blue)"/>
+<path d="M340 721H434" fill="none" stroke="#245CC9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#blue)"/>
+<text x="346" y="707" fill="#245CC9" font-size="14" font-weight="700">traffic</text>
+<path d="M1356 317V405H1084V663" fill="none" stroke="#9B5517" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 8" marker-end="url(#amber)"/>
+<text x="1094" y="518" fill="#9B5517" font-size="15" font-weight="700">image digest</text>
+<path d="M830 732H763" fill="none" stroke="#9B5517" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#amber)"/>
+<path d="M760 866H828" fill="none" stroke="#245CC9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#blue)"/>
+<path d="M998 821V801H599V781" fill="none" stroke="#245CC9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#blue)"/>
+<text x="680" y="795" fill="#245CC9" font-size="14" font-weight="700">scales pods</text>
+<path d="M541 779V819" fill="none" stroke="#245CC9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 8" marker-end="url(#blue)"/>
+<path d="M756 666V621H1218Q1233 621 1233 607V598H1278" fill="none" stroke="#6545AB" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 8" marker-end="url(#vio)"/>
+<text x="931" y="613" fill="#6545AB" font-size="16" font-weight="700">app metrics + container logs</text>
+<path d="M1410 654V723" fill="none" stroke="#6545AB" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 8" marker-end="url(#vio)"/>
+<text x="1281" y="909" fill="#465B73" font-size="17" font-weight="700">Datadog does not</text>
+<text x="1281" y="933" fill="#465B73" font-size="17" font-weight="700">drive CPU autoscaling.</text>
+<rect x="42" y="1018" width="1516" height="71" rx="15" fill="#FFFFFF" stroke="#CBD6E3" stroke-width="2" />
+<path d="M66 1053H108" fill="none" stroke="#245CC9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#blue)"/>
+<text x="121" y="1060" fill="#465B73" font-size="17" font-weight="600">Traffic, build or scaling</text>
+<path d="M425 1053H466" fill="none" stroke="#9B5517" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 8" marker-end="url(#amber)"/>
+<text x="479" y="1060" fill="#465B73" font-size="17" font-weight="600">Optional AWS publishing</text>
+<path d="M791 1053H834" fill="none" stroke="#6545AB" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 8" marker-end="url(#vio)"/>
+<text x="846" y="1060" fill="#465B73" font-size="17" font-weight="600">Optional telemetry</text>
+<text x="1150" y="1060" fill="#465B73" font-size="16" font-weight="700">Lab only  •  No live AWS deployment</text>
+
+<rect x="0" y="1110" width="1600" height="226" fill="#F4F7FB"/>
+<rect x="42" y="1110" width="1516" height="195" rx="18" fill="#FFF8EC" stroke="#BA7A36" stroke-width="2"/>
+<text x="65" y="1144" font-size="18" font-weight="750" fill="#824515">04   DISASTER RECOVERY / MANUAL BACKUP &amp; RESTORE</text>
+<path d="M480 1214H555 M1023 1214H1080" stroke="#9B5517" stroke-width="4" fill="none" stroke-dasharray="9 8" marker-end="url(#amber)"/>
+<g fill="#FFFFFF" stroke="#D9AA77" stroke-width="2"><rect x="65" y="1162" width="415" height="96" rx="12"/><rect x="557" y="1162" width="466" height="96" rx="12"/><rect x="1082" y="1162" width="450" height="96" rx="12"/></g>
+<g fill="#10223A" font-size="21" font-weight="750"><text x="82" y="1192">Record a known-good release</text><text x="574" y="1192">Recovery region • Hyderabad</text><text x="1099" y="1192">Verify, then switch private DNS</text></g>
+<g fill="#465B73" font-size="17" font-weight="500"><text x="82" y="1219">Git revision + image digest</text><text x="82" y="1241">Protected Terraform state backup</text><text x="574" y="1219">Verified ECR replica + separate state</text><text x="574" y="1241">Rebuild EKS and internal ALB on demand</text><text x="1099" y="1219">Check readiness and the real API</text><text x="1099" y="1241">Authorized operator approves cutover</text></g>
+<text x="66" y="1287" fill="#824515" font-size="16" font-weight="700">Bad release: roll back in the primary region. Regional rebuild: 2-hour lab target, not yet measured. No warm cluster.</text>
+</g></svg>

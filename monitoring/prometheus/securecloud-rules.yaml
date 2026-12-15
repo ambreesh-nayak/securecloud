@@ -1,0 +1,25 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: securecloud-alerts
+  namespace: monitoring
+  labels:
+    release: kube-prometheus-stack
+spec:
+  groups:
+    - name: securecloud.application
+      rules:
+        - alert: SecureCloudTargetDown
+          expr: up{service="securecloud"} == 0
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: SecureCloud metrics target is down
+        - alert: SecureCloudHighHttp5xx
+          expr: sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m])) > 1
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: SecureCloud HTTP 5xx rate is elevated

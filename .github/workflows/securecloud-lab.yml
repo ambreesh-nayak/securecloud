@@ -1,0 +1,50 @@
+name: SecureCloud Java lab
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: securecloud-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Test, container smoke check and Trivy gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: app/pom.xml
+      - name: Test and package
+        run: mvn -B -f app/pom.xml clean verify
+      - name: Build image
+        run: docker build --tag securecloud:ci .
+      - name: Scan image for fixable high or critical vulnerabilities
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # v0.35.0
+        with:
+          scan-type: image
+          image-ref: securecloud:ci
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
+          format: table
+      - name: Check live container readiness and API
+        run: |
+          set -euo pipefail
+          docker run -d --name securecloud -p 127.0.0.1:18080:8080 securecloud:ci
+          trap 'docker logs securecloud; docker rm -f securecloud' EXIT
+          curl --fail --silent --show-error --retry 25 --retry-connrefused --retry-delay 1 --max-time 5 \
+            http://127.0.0.1:18080/actuator/health/readiness
+          curl --fail --silent --show-error http://127.0.0.1:18080/api/v1/info

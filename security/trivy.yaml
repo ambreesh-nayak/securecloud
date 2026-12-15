@@ -1,0 +1,6 @@
+# Trivy configuration used as a baseline. Review exceptions rather than suppressing all findings.
+severity:
+  - HIGH
+  - CRITICAL
+ignore-unfixed: true
+exit-code: 1

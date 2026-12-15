@@ -1,0 +1,10 @@
+ingress:
+  enabled: true
+  className: alb
+  scheme: internal
+  healthcheckPath: /actuator/health/readiness
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 70

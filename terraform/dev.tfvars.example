@@ -1,0 +1,7 @@
+aws_region         = "ap-south-1"
+project            = "securecloud"
+environment        = "dev"
+admin_cidr         = "REPLACE_WITH_YOUR_PUBLIC_IP/32"
+kubernetes_version = "1.34"
+instance_types     = ["t3.medium"]
+single_nat_gateway = true
