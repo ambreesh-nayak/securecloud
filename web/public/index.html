@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecureCloud service inventory</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/inventory.js"></script>
+</head>
+<body>
+  <main>
+    <h1>SecureCloud service inventory</h1>
+    <p>Read-only view of synthetic platform services and their owners.</p>
+    <p id="status" role="status">Loading inventory…</p>
+    <table>
+      <caption>Platform services</caption>
+      <thead><tr><th scope="col">Service</th><th scope="col">Owner</th><th scope="col">Criticality</th></tr></thead>
+      <tbody id="services"></tbody>
+    </table>
+  </main>
+</body>
+</html>

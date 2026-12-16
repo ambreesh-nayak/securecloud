@@ -8,3 +8,4 @@ app/target
 **/*.tfvars
 **/.env
 **/.env.*
+.lab-env
