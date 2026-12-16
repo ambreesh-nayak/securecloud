@@ -30,16 +30,8 @@ jobs:
       - name: Test and package
         run: mvn -B -f app/pom.xml clean verify
       - name: Build image
+        id: build
         run: docker build --tag securecloud:ci .
-      - name: Scan image for fixable high or critical vulnerabilities
-        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # v0.35.0
-        with:
-          scan-type: image
-          image-ref: securecloud:ci
-          severity: HIGH,CRITICAL
-          ignore-unfixed: true
-          exit-code: '1'
-          format: table
       - name: Check live container readiness and API
         run: |
           set -euo pipefail
@@ -48,3 +40,50 @@ jobs:
           curl --fail --silent --show-error --retry 25 --retry-connrefused --retry-delay 1 --max-time 5 \
             http://127.0.0.1:18080/actuator/health/readiness
           curl --fail --silent --show-error http://127.0.0.1:18080/api/v1/info
+
+      - name: Verify the three-tier inventory stack
+        env:
+          LAB_PORT: '18081'
+          LAB_API_IMAGE: securecloud:ci
+        run: |
+          set -euo pipefail
+          cleanup() {
+            if test -f .lab-env; then
+              docker compose --env-file .lab-env down --volumes
+            fi
+          }
+          trap cleanup EXIT
+          bash -n scripts/inventory-lab.sh
+          bash -n scripts/smoke-inventory.sh
+          bash scripts/inventory-lab.sh up
+          bash scripts/smoke-inventory.sh
+      - name: Scan image for fixable high or critical vulnerabilities
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # v0.35.0
+        with:
+          scan-type: image
+          image-ref: securecloud:ci
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
+          format: table
+      - name: Scan presentation image
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # v0.35.0
+        with:
+          scan-type: image
+          image-ref: nginxinc/nginx-unprivileged:stable-alpine
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
+          format: table
+      - name: Scan database image
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # v0.35.0
+        with:
+          scan-type: image
+          image-ref: postgres:17-alpine
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
+          format: table

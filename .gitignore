@@ -13,3 +13,4 @@ terraform/*.tfplan
 terraform/backend.hcl
 terraform/dev.tfvars
 .terraform.lock.hcl
+.lab-env

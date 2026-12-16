@@ -1,10 +1,33 @@
-# SecureCloud Enterprise — Java DevSecOps on AWS EKS
+# SecureCloud | Three-tier Java DevSecOps lab
 
 A hands-on DevOps lab for a Spring Boot service: build and scan a container, deploy to Kubernetes, then observe health and scaling. AWS and Datadog are optional exercises, not live deployments. Helm lint and rendering passed. In the original portfolio CI run, Maven tests and the image build passed, while Trivy and Checkov blocked the release. Local Kind, cloud and recovery drills have not been verified.
 
 [Disaster recovery runbook](docs/DISASTER-RECOVERY.md) · [Architecture diagram with recovery](docs/diagrams/SecureCloud-Architecture-DR.svg)
 
 **Start here:** [Hands-on lab guide](docs/LAB.md) · [CI workflow](.github/workflows/securecloud-lab.yml) · [Datadog setup](docs/LAB.md#datadog-optional)
+
+## Run the three tiers locally
+
+Use Docker with Compose v2, Bash, OpenSSL, curl and Python 3. No AWS account required.
+
+```bash
+bash scripts/inventory-lab.sh up
+# In your browser: http://127.0.0.1:8080/
+bash scripts/smoke-inventory.sh
+bash scripts/inventory-lab.sh down
+```
+
+| Tier | Component | What it does |
+|---|---|---|
+| Presentation | Non-root NGINX + static dashboard | Serves the UI and proxies one read-only API route |
+| Application | Spring Boot | Queries the synthetic service inventory with bounded timeouts |
+| Data | PostgreSQL | Keeps seeded inventory in a named volume; the application role can only read the inventory table |
+
+Only the presentation port is bound to the host, on loopback. PostgreSQL is on its own internal Docker network; NGINX is not attached to it. The reverse proxy does not route Actuator endpoints. Use synthetic data only. This local path uses Docker network isolation, not PostgreSQL TLS or app authentication. Do not expose it to the internet.
+
+The startup script creates an ignored `.lab-env` (mode 600) with disposable passwords. Keep it alongside the local volume: PostgreSQL initializes passwords once. Normal shutdown preserves data; **to intentionally delete only this disposable lab volume** run `docker compose --env-file .lab-env down --volumes` before removing the environment file.
+
+The existing AWS/EKS, Helm, and disaster recovery sections below cover the **API-only deployment path**. The local three-tier setup does not provision AWS, attach a production database, or validate an EKS rollout.
 
 ## Architecture
 
@@ -50,7 +73,7 @@ Build and test the container:
 ```bash
 cd ..
 docker build -t securecloud:local .
-docker run --rm -p 8080:8080 securecloud:local
+docker run --rm -p 127.0.0.1:8080:8080 securecloud:local
 curl http://localhost:8080/actuator/health
 ```
 
